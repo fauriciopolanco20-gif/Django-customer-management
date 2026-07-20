@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Customer Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+        <div class="card border-0">
+            <div class="card-body text-center py-5">
+                <h1 class="card-title display-4 mb-4">Welcome to CRM System</h1>
+                <p class="card-text lead mb-4">
+                    Manage your customers and employees efficiently with our comprehensive Customer Relationship Management system.
+                </p>
+                
+                {% if user.is_authenticated %}
+                    <a href="{% url 'core:dashboard' %}" class="btn btn-primary btn-lg me-2">Go to Dashboard</a>
+                    <a href="{% url 'customers:list' %}" class="btn btn-outline-primary btn-lg">View Customers</a>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}" class="btn btn-primary btn-lg me-2">Login</a>
+                    <a href="{% url 'accounts:signup' %}" class="btn btn-outline-primary btn-lg">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-md-4 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Customers</h5>
+                        <p class="card-text text-muted">Manage all your customer information</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Employees</h5>
+                        <p class="card-text text-muted">Track your sales team and assignments</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Analytics</h5>
+                        <p class="card-text text-muted">View system statistics and reports</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

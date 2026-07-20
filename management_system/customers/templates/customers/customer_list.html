@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Customers - Customer Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1>Customers</h1>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="{% url 'customers:create' %}" class="btn btn-primary">+ Add Customer</a>
+    </div>
+</div>
+
+<!-- Search Bar -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <form method="get" class="input-group">
+            <input type="text" name="search" class="form-control" placeholder="Search by name, email, or phone..." value="{{ request.GET.search }}">
+            <button class="btn btn-outline-secondary" type="submit">Search</button>
+        </form>
+    </div>
+</div>
+
+<!-- Customers Table -->
+<div class="card">
+    <div class="card-body">
+        {% if customers %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Employee</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for customer in customers %}
+                            <tr>
+                                <td>{{ customer.name }}</td>
+                                <td>{{ customer.email }}</td>
+                                <td>{{ customer.phone }}</td>
+                                <td>
+                                    {% if customer.employee %}
+                                        <span class="badge bg-info">{{ customer.employee.name }}</span>
+                                    {% else %}
+                                        <span class="badge bg-warning">Unassigned</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ customer.created_at|date:"M d, Y" }}</td>
+                                <td>
+                                    <a href="{% url 'customers:detail' customer.pk %}" class="btn btn-sm btn-info">View</a>
+                                    <a href="{% url 'customers:update' customer.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                                    <a href="{% url 'customers:delete' customer.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            {% if is_paginated %}
+                <nav aria-label="Page navigation">
+                    <ul class="pagination">
+                        {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page=1">First</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                            </li>
+                        {% endif %}
+
+                        <li class="page-item active">
+                            <span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                        </li>
+
+                        {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            {% endif %}
+        {% else %}
+            <p class="text-muted">No customers found. <a href="{% url 'customers:create' %}">Create one now</a></p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

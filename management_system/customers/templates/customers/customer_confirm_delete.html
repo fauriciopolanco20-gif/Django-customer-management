@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Customer - Customer Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Delete Customer</h4>
+            </div>
+            <div class="card-body">
+                <p>Are you sure you want to delete the following customer?</p>
+                
+                <div class="alert alert-light border">
+                    <strong>{{ object.name }}</strong><br>
+                    <small class="text-muted">{{ object.email }}</small>
+                </div>
+
+                <p class="text-danger"><strong>This action cannot be undone.</strong></p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger flex-grow-1">Yes, Delete</button>
+                        <a href="{% url 'customers:list' %}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
